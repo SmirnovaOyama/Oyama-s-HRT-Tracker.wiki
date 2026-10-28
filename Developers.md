@@ -5,7 +5,7 @@ This page is the fast path for working on the code. It assumes you have read
 
 ## Local setup
 
-Requirements: Node.js 22, npm, and a C toolchain only if you build the desktop
+Requirements: Node.js 22.23.4+, npm, and a C toolchain only if you build the desktop
 app.
 
 ```bash
@@ -142,7 +142,7 @@ The CLI's side of the protocol is documented in the Tools wiki:
 
 ## Release and deployment
 
-The latest release is `v1.5.0` (2026-10-14). Production deployments use that
+The latest release is `v1.5.1` (2026-10-28). Production deployments use that
 tag, not `main`. A release is built from a tag, checked by CI, and published;
 unreleased commits may contain incomplete features. See
 [Deployment](Deployment) for the three supported deployment paths and

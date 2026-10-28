@@ -5,7 +5,7 @@ VPS, supervised by systemd, behind a TLS reverse proxy. It uses the same
 sources as the Docker image, but you own the process, the data directory, and
 the updates.
 
-> **Use the `v1.5.0` release tag, not `main`.** This path is not the supported
+> **Use the `v1.5.1` release tag, not `main`.** This path is not the supported
 > self-host default. If you want the maintained packaging, use
 > [Docker](Deployment-Docker). Run this only if you need a native service and
 > can maintain it.
@@ -28,11 +28,26 @@ loopback.
 ## Requirements
 
 - Linux VPS with systemd.
-- Node.js 22 and npm.
+- Node.js 22.23.4+ and npm.
 - A build toolchain for native modules.
 - Caddy or nginx for TLS.
 - A dedicated system user (example: `hrt`) and a data directory
   (`/var/lib/hrt-tracker`).
+
+## Preflight
+
+After cloning, run the read-only checker before installing anything:
+
+```bash
+cd /opt/hrt-tracker
+./Dependency-Detection.sh --vps
+```
+
+It checks the app version in `package.json` (1.5.1 or newer), the release tag,
+Linux, systemd, architecture, Node.js 22.23.4+, npm, Git, the build toolchain,
+OpenSSL, curl, disk and memory, the port, `/opt`, the data directory, `.dev.vars`
+if present, and Caddy or a patched nginx (1.30.6+ or 1.31.7+). It never uses sudo
+and never writes files. `--json` is available for automation.
 
 ## Install
 
@@ -41,7 +56,7 @@ sudo useradd --system --home /opt/hrt-tracker --shell /usr/sbin/nologin hrt
 sudo mkdir -p /opt/hrt-tracker /var/lib/hrt-tracker
 sudo chown hrt:hrt /opt/hrt-tracker /var/lib/hrt-tracker
 
-sudo -u hrt git clone --branch v1.5.0 --depth 1 \
+sudo -u hrt git clone --branch v1.5.1 --depth 1 \
   https://github.com/xunxunProjects/Oyama-s-HRT-Tracker.git /opt/hrt-tracker
 cd /opt/hrt-tracker
 sudo -u hrt npm ci
@@ -130,7 +145,13 @@ hrt.example.com {
 
 Caddy obtains a certificate and appends the client address to
 `X-Forwarded-For`; set `TRUSTED_IP_SOURCE='x-forwarded-for'` in `.dev.vars`.
-If you use nginx, make sure it overwrites or appends the client-address header
+If you use nginx, run **1.30.6+ or 1.31.7+**, the 2026-10-14 security release.
+The October 2026 advisories cover `alias` with `rewrite` and
+`$request_filename` (CVE-2026-15176), string-expression evaluation
+(CVE-2026-93479), HTTP/3 request-body injection (CVE-2026-95101), TLS session
+ticket forgery (CVE-2026-97629), and SSI with AIO (CVE-2026-97205). Avoid those
+configurations until the proxy is patched. This repository does not ship or
+configure nginx. Make sure it overwrites or appends the client-address header
 rather than passing a client-supplied value through. Set `PUBLIC_APP_ORIGIN` to
 the public origin.
 
@@ -153,7 +174,7 @@ sudo systemctl stop hrt-tracker
 sudo -u hrt tar -C /var/lib/hrt-tracker -czf /var/backups/hrt-tracker-$(date +%F).tar.gz .
 cd /opt/hrt-tracker
 sudo -u hrt git fetch --tags
-sudo -u hrt git checkout v1.5.0      # replace with the new release tag
+sudo -u hrt git checkout v1.5.1      # replace with the new release tag
 sudo -u hrt npm ci
 sudo -u hrt npm run build
 sudo -u hrt node ./docker/reconcile.mjs hrt-tracker-prod \

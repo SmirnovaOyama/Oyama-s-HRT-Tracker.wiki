@@ -1,6 +1,6 @@
 # Local development
 
-> This is not a production deployment. For production, pin the `v1.5.0`
+> This is not a production deployment. For production, pin the `v1.5.1`
 > release tag. For a loopback-only personal instance, see [Local-Tool](Local-Tool).
 
 The app has two servers in development:
@@ -15,7 +15,7 @@ interface; open `:8787` to use the built app served by the Worker itself.
 
 ## Requirements
 
-- Node.js 22 and npm.
+- Node.js 22.23.4+ and npm.
 - For the desktop app: a Rust toolchain and the Tauri 1 system dependencies for
   your platform.
 - Optional: Docker, if you want to run the container locally.

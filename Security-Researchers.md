@@ -7,23 +7,24 @@ fixed, and how to test without touching real data.
 ## Which version to use
 
 Use the **latest commit on `main`**, not the release tag. Security fixes land on
-`main` first. At the time of writing (2026-10-22) the latest commit is
-`40233a3 fix(worker): harden token verification and private response caching
-(#152)`. Read `git log` and `CHANGELOG.md` before you start so you know what is
-new.
+`main` first. Check `git log -1` for the current commit and read `git log` and
+`CHANGELOG.md` before you start so you know what is new. The latest release is
+`v1.5.1` (2026-10-28); the two Low-severity fixes merged on 2026-10-22 are in
+that release, not in `v1.5.0`.
 
 Recent security-relevant changes:
 
 | Date       | Change           | Why it matters                                                                                                          |
 | ---------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 2026-10-28 | `v1.5.1`         | Latest release; contains the two Low-severity fixes from 2026-10-22                                                     |
 | 2026-10-22 | `40233a3` (#152) | `alg:none` JWTs now return 401 instead of 500; private session/2FA/passkey responses now send `Cache-Control: no-store` |
 | 2026-10-22 | `2f5fd93` (#151) | Wiki and deployment documentation                                                                                       |
-| 2026-10-14 | `v1.5.0`         | Latest release; predates the two Low-severity fixes above                                                               |
+| 2026-10-14 | `v1.5.0`         | Previous release; predates the two Low-severity fixes above                                                             |
 | 2026-10-21 | Tools #3         | Tools wiki and 0.1.1 release engineering                                                                                |
 
-The latest release, `v1.5.0`, does **not** contain the 2026-10-22 fixes. If you
-need those fixes in a deployed instance, wait for the next release; do not
-deploy `main` to production just to pick them up.
+The latest release, `v1.5.1`, contains the 2026-10-22 fixes; `v1.5.0` does
+not. If a deployed instance needs those fixes, upgrade it to `v1.5.1`. Do not
+deploy `main` to production just to pick up an unreleased fix.
 
 ## Scope
 
@@ -110,7 +111,8 @@ Use the repository's private advisory form:
 The policy in `SECURITY.md` promises an acknowledgement within 7 days and
 accepts reports in English or Chinese. Include the commit, prerequisites,
 request/response evidence, impact, and a minimal reproduction. See
-[Security](Security) for self-hosting hardening and the disclosure policy.
+[Security-Reporting](Security-Reporting) for severity-specific report templates,
+and [Security](Security) for self-hosting hardening and the disclosure policy.
 
 ## Related pages
 
